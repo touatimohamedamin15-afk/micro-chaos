@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0a18" />
+  <meta name="description" content="Micro Chaos — a 33-game, mobile-first party and mini-games hub for 2–6 players on one device. Play vs AI, Pass & Play, or Mix Mode." />
+  <title>Micro Chaos — Party Game Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd23f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,Arial' font-size='30' font-weight='900' fill='%230c0a18'%3EMC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-game-state="HOME">
+  <a class="skip-link" href="#catalog">Skip to game catalog</a>
+
+  <div id="app" class="app">
+    <header class="site-header">
+      <button id="brandLink" class="brand" type="button" aria-label="Micro Chaos — back to hub">
+        <span class="brand-mark" aria-hidden="true">MC</span>
+        <span class="brand-copy">
+          <span class="brand-name">MICRO CHAOS</span>
+          <span class="brand-tag">PARTY GAME HUB</span>
+        </span>
+      </button>
+      <div class="site-actions">
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Mute sound" aria-pressed="true" data-enabled="true">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm14.6 1.4L17 8.8 15.2 10.6 13.4 8.8l-1.6 1.6 1.8 1.8-1.8 1.8 1.6 1.6 1.8-1.8 1.8 1.8 1.6-1.6-1.8-1.8 1.8-1.8Z"/></svg>
+        </button>
+        <button id="statsBtn" class="icon-btn" type="button" aria-label="Open stats and records">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11h3.5v9H5Zm5.3 0V4h3.4v16h-3.4Zm5.2 0v-6H19v6h-3.5Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════ HOME ══════════ -->
+    <main id="homeScreen" class="screen home-screen">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <span class="eyebrow eyebrow--pill"><span class="live-dot"></span> ONE PHONE · 33 GAMES · ZERO MERCY</span>
+          <h1 id="heroTitle" class="hero-title">Pass. Play.<br /><span>Cause chaos.</span></h1>
+          <p class="hero-lead">
+            Arcade showdowns, board-night classics, and social sabotage — built for one shared screen.
+            Face the bots, pass the phone, or mix friends and AI at the same table.
+          </p>
+          <div class="hero-actions">
+            <button id="heroPlayBtn" class="btn btn-primary btn-lg" type="button">
+              <span id="heroPlayLabel">Play now</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="howItWorksBtn" class="btn btn-ghost btn-lg" type="button">How it works</button>
+          </div>
+          <ul class="mode-strip" aria-label="Available play modes">
+            <li><span aria-hidden="true">🤖</span><div><strong>VS AI</strong><small>3 difficulty levels</small></div></li>
+            <li><span aria-hidden="true">📱</span><div><strong>Pass &amp; Play</strong><small>2–6 humans, one phone</small></div></li>
+            <li><span aria-hidden="true">🎭</span><div><strong>Mix Mode</strong><small>Humans + bots together</small></div></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="poster poster--back">
+            <span class="poster-back-number">33</span>
+            <span class="poster-back-label">GAMES<br />IN THE VAULT</span>
+          </div>
+          <div class="poster poster--mid">
+            <span class="poster-mid-icon">🎭</span>
+            <span class="poster-mid-name">MR. WHITE</span>
+          </div>
+          <div class="poster poster--front">
+            <span class="poster-live"><span class="live-dot"></span> LIVE NOW</span>
+            <span class="poster-hero-icon">🤼</span>
+            <span class="poster-kicker">ARCADE · RING SHOVE</span>
+            <strong class="poster-title poster-title--stacked">SUMO<span>SHOWDOWN</span></strong>
+            <span class="poster-pills"><span>2–4 PLAYERS</span><span>3 ROUNDS</span></span>
+          </div>
+          <span class="sticker sticker--one">PASS &amp; PLAY ✓</span>
+          <span class="sticker sticker--two">NO PEEKING</span>
+          <span class="hero-spark hero-spark--a">✦</span>
+          <span class="hero-spark hero-spark--b">✦</span>
+          <span class="hero-spark hero-spark--c">+</span>
+        </div>
+      </section>
+
+      <section id="catalog" class="catalog" aria-labelledby="catalogTitle">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">THE LINEUP</span>
+            <h2 id="catalogTitle">Pick your poison</h2>
+          </div>
+          <p id="catalogCount" class="catalog-count">Showing 33 games</p>
+        </div>
+
+        <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter games by category"></div>
+        <div id="gameGrid" class="game-grid" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <span aria-hidden="true">🕳️</span>
+          <h3>Nothing in this category yet</h3>
+          <p>Try another filter — the vault is still filling up.</p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div>
+          <strong>MICRO CHAOS</strong>
+          <span>One device. Everyone plays. No apps to install.</span>
+        </div>
+        <span class="footer-note">33-game catalog · Batch 1 arcade games are live — more games drop batch by batch</span>
+      </footer>
+    </main>
+
+    <!-- ══════════ ACTIVE GAME ══════════ -->
+    <main id="gameScreen" class="screen game-screen" hidden>
+      <header class="game-topbar">
+        <button id="pauseBtn" class="round-btn" type="button" aria-label="Pause game and open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z"/></svg>
+        </button>
+        <div class="game-topbar-title">
+          <span id="gameCategoryBadge" class="game-cat-badge">ARCADE</span>
+          <h1 id="gameTitle">Game title</h1>
+        </div>
+        <button id="gameHelpBtn" class="round-btn" type="button" aria-label="How to play this game">?</button>
+      </header>
+
+      <div class="game-status-row">
+        <span id="modeBadge" class="mode-pill">VS AI</span>
+        <span id="turnIndicator" class="turn-indicator" aria-live="polite">Get ready…</span>
+      </div>
+
+      <div id="scoreboard" class="scoreboard" aria-label="Players and scores"></div>
+
+      <section class="game-stage" aria-label="Game area">
+        <div id="gameMount" class="game-mount"></div>
+      </section>
+
+      <p class="game-tip">Pause any time — bots wait, timers freeze, and hidden info stays put.</p>
+    </main>
+  </div>
+
+  <!-- ══════════ SETUP MODAL ══════════ -->
+  <div id="setupModal" class="modal-layer" hidden>
+    <div class="modal-backdrop" data-close-setup></div>
+    <section class="sheet setup-sheet" role="dialog" aria-modal="true" aria-labelledby="setupGameTitle">
+      <header class="setup-head">
+        <div class="setup-game">
+          <span id="setupIcon" class="setup-game-icon" aria-hidden="true">🤫</span>
+          <div>
+            <span id="setupCategory" class="eyebrow">SOCIAL · PARTY</span>
+            <h2 id="setupGameTitle">Sumo Showdown</h2>
+            <p id="setupTagline" class="setup-tagline">Highest unique wins.</p>
+          </div>
+        </div>
+        <button id="setupCloseBtn" class="icon-btn icon-btn--ink" type="button" aria-label="Close setup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <form id="setupForm" novalidate>
+        <fieldset class="form-section">
+          <legend><span class="step-dot">1</span> Pick a play mode</legend>
+          <div id="modeTabs" class="mode-tabs" role="tablist" aria-label="Play mode">
+            <button class="mode-tab" type="button" role="tab" data-mode="ai" aria-selected="true">
+              <span class="mode-tab-emoji" aria-hidden="true">🤖</span>
+              <span><strong>VS AI</strong><small>You vs bots</small></span>
+            </button>
+            <button class="mode-tab" type="button" role="tab" data-mode="pass" aria-selected="false">
+              <span class="mode-tab-emoji" aria-hidden="true">📱</span>
+              <span><strong>Pass &amp; Play</strong><small>All humans</small></span>
+            </button>
+            <button class="mode-tab" type="button" role="tab" data-mode="mix" aria-selected="false">
+              <span class="mode-tab-emoji" aria-hidden="true">🎭</span>
+              <span><strong>Mix Mode</strong><small>Humans + bots</small></span>
+            </button>
+          </div>
+          <p id="modeHint" class="form-hint"></p>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend><span class="step-dot">2</span> Set the table</legend>
+          <div class="stepper-row">
+            <div>
+              <strong class="field-label">Total seats</strong>
+              <span id="totalHint" class="form-hint form-hint--inline">2–4 players</span>
+            </div>
+            <div class="stepper">
+              <button type="button" id="totalMinus" aria-label="Remove one seat">−</button>
+              <output id="totalOut" aria-live="polite">3</output>
+              <button type="button" id="totalPlus" aria-label="Add one seat">+</button>
+            </div>
+          </div>
+          <div id="mixHumanRow" class="stepper-row stepper-row--sub" hidden>
+            <div>
+              <strong class="field-label">Human players</strong>
+              <span id="mixHint" class="form-hint form-hint--inline">The rest are bots.</span>
+            </div>
+            <div class="stepper stepper--small">
+              <button type="button" id="humanMinus" aria-label="Remove one human player">−</button>
+              <output id="humanOut" aria-live="polite">2</output>
+              <button type="button" id="humanPlus" aria-label="Add one human player">+</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend><span class="step-dot">3</span> Name the humans</legend>
+          <div id="rosterList" class="roster-list"></div>
+          <p id="setupError" class="form-error" role="alert" hidden></p>
+        </fieldset>
+
+        <fieldset id="difficultySection" class="form-section">
+          <legend><span class="step-dot">4</span> Bot difficulty</legend>
+          <div id="difficultySeg" class="segmented segmented--three" role="group" aria-label="Bot difficulty">
+            <button type="button" data-difficulty="easy">Easy</button>
+            <button type="button" data-difficulty="medium">Medium</button>
+            <button type="button" data-difficulty="hard">Hard</button>
+          </div>
+          <p id="difficultyHint" class="form-hint"></p>
+        </fieldset>
+
+        <div id="privacyNote" class="privacy-note" hidden>
+          <span class="privacy-note-icon" aria-hidden="true">🙈</span>
+          <p><strong>Privacy curtain on.</strong> Before every human turn, an opaque “Pass the phone” screen hides the table until the right player taps <em>I’m Ready</em>.</p>
+        </div>
+
+        <div class="sheet-actions">
+          <button id="setupCancelBtn" class="btn btn-ghost-ink" type="button">Cancel</button>
+          <button id="setupStartBtn" class="btn btn-primary btn-lg" type="submit">
+            <span id="setupStartLabel">Start game</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- ══════════ PAUSE MODAL ══════════ -->
+  <div id="pauseModal" class="modal-layer modal-layer--center" hidden>
+    <div class="modal-backdrop modal-backdrop--blur" data-pause-backdrop></div>
+    <section class="sheet pause-sheet" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <span class="eyebrow">GAME PAUSED</span>
+      <h2 id="pauseTitle">Take five.</h2>
+      <p id="pauseGameName" class="pause-game-name">🤼 Sumo Showdown</p>
+      <p id="pauseModeLine" class="pause-mode-line">VS AI · 3 players</p>
+      <div class="pause-actions">
+        <button id="pauseResumeBtn" class="btn btn-primary btn-lg" type="button">Resume game</button>
+        <button id="pauseHowBtn" class="btn btn-ghost-ink" type="button">How to play</button>
+        <button id="pauseQuitBtn" class="btn btn-danger-ghost" type="button">Quit to hub</button>
+      </div>
+      <p class="pause-note">Nothing moves while you’re here. Quitting ends this match.</p>
+    </section>
+  </div>
+
+  <!-- ══════════ RESULT OVERLAY ══════════ -->
+  <div id="resultModal" class="modal-layer modal-layer--result" hidden>
+    <div class="result-confetti" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultHeadline">
+      <span id="resultKicker" class="eyebrow">ROUND COMPLETE</span>
+      <div id="resultIcon" class="result-icon" aria-hidden="true">🏆</div>
+      <h2 id="resultHeadline">Winner!</h2>
+      <p id="resultSub" class="result-sub"></p>
+      <div id="newHighScore" class="new-high" hidden>★ <span>New personal best</span></div>
+      <div id="resultRoster" class="result-roster" aria-label="Final scores"></div>
+
+      <details class="result-receipts">
+        <summary>Match receipts</summary>
+        <div id="resultReceipts" class="receipts-body"></div>
+      </details>
+
+      <div class="result-actions">
+        <button id="rematchBtn" class="btn btn-primary btn-lg" type="button">Rematch</button>
+        <button id="nextGameBtn" class="btn btn-secondary btn-lg" type="button">Next game</button>
+      </div>
+      <button id="resultHomeBtn" class="btn btn-text" type="button">Back to hub</button>
+    </section>
+  </div>
+
+  <!-- ══════════ STATS MODAL ══════════ -->
+  <div id="statsModal" class="modal-layer" hidden>
+    <div class="modal-backdrop" data-close-stats></div>
+    <section class="sheet stats-sheet" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+      <header class="sheet-head">
+        <div>
+          <span class="eyebrow">HALL OF CHAOS</span>
+          <h2 id="statsTitle">Your records</h2>
+        </div>
+        <button id="statsCloseBtn" class="icon-btn icon-btn--ink" type="button" aria-label="Close stats">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div id="statsContent" class="stats-content"></div>
+    </section>
+  </div>
+
+  <!-- ══════════ HELP MODAL ══════════ -->
+  <div id="helpModal" class="modal-layer modal-layer--top" hidden>
+    <div class="modal-backdrop modal-backdrop--blur" data-close-help></div>
+    <section class="sheet help-sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <header class="sheet-head">
+        <div>
+          <span id="helpKicker" class="eyebrow">HOUSE RULES</span>
+          <h2 id="helpTitle">How Micro Chaos works</h2>
+        </div>
+        <button id="helpCloseBtn" class="icon-btn icon-btn--ink" type="button" aria-label="Close help">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div id="helpContent" class="help-content"></div>
+      <button id="helpDoneBtn" class="btn btn-primary btn-block" type="button">Got it</button>
+    </section>
+  </div>
+
+  <!-- ══════════ PRIVACY CURTAIN (owned by PassAndPlayCurtain) ══════════ -->
+  <section id="privacyCurtain" class="privacy-curtain" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="curtainTitle">
+    <div class="curtain-stripes" aria-hidden="true"></div>
+    <div class="curtain-card">
+      <span class="curtain-kicker">PRIVACY CURTAIN</span>
+      <div class="curtain-eye" aria-hidden="true">
+        <span class="curtain-eye-dot"></span>
+        <span class="curtain-eye-lid"></span>
+      </div>
+      <h2 id="curtainTitle">Pass the device to <span data-curtain-player>Player</span></h2>
+      <p class="curtain-copy" data-curtain-copy>The screen is locked. No peeking — the next move is yours alone.</p>
+      <div class="curtain-game" data-curtain-game></div>
+      <div class="curtain-rule" aria-hidden="true"><span></span><em>EYES OFF UNTIL READY</em><span></span></div>
+      <button class="btn btn-curtain btn-lg btn-block" type="button" data-curtain-ready>
+        I’m Ready <span aria-hidden="true">→</span>
+      </button>
+      <button class="curtain-quit" type="button" data-curtain-quit>Quit game</button>
+    </div>
+  </section>
+
+  <!-- ══════════ TOAST ══════════ -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastIcon" class="toast-icon" aria-hidden="true">i</span>
+    <span id="toastMessage" class="toast-message"></span>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

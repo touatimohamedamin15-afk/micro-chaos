@@ -1,0 +1,10 @@
+{
+  "name": "micro-chaos-hub",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-first party & mini-games hub — Phase 2 core system (zero dependencies).",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
