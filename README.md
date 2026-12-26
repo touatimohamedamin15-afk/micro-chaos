@@ -1,5 +1,7 @@
 # Micro Chaos — Party & Mini-Games Hub
 
+**Play it live:** <https://touatimohamedamin15-afk.github.io/micro-chaos/>
+
 One phone. 33 games. Pass it around, face the bots, or mix friends and AI at the same table.
 
 Micro Chaos is a complete, mobile-first party hub: **all 33 games in the catalog are playable**, with three play modes, a privacy curtain for hidden-information games, pause/auto-pause, local records, synthesized audio, and responsive portrait layouts. Everything is vanilla ES6 modules, HTML, and CSS with **zero dependencies, no build step, and no paid or external assets**.
